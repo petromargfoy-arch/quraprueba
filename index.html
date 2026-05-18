@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Qura — Ritual de Autocuidado Natural</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          cream: '#F9F6F0', beige: '#EDE4D7', sage: '#7A9E7E',
+          'sage-light': '#A8C4AB', 'warm-gray': '#9E8E7E',
+          'soft-black': '#252320', ink: '#3D3830',
+        },
+        fontFamily: {
+          serif: ['"Cormorant Garamond"','Georgia','serif'],
+          sans: ['Inter','system-ui','sans-serif'],
+        }
+      }}
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #F9F6F0; font-family: 'Inter', sans-serif; color: #252320; -webkit-font-smoothing: antialiased; }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #F9F6F0; }
+    ::-webkit-scrollbar-thumb { background: #C8B9A8; border-radius: 4px; }
+
+    /* Logo bonito: máscara que difumina el fondo metálico, efecto premium */
+    .logo-bonito {
+      -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 50%, black 35%, rgba(0,0,0,.6) 60%, transparent 100%);
+      mask-image:         radial-gradient(ellipse 72% 62% at 50% 50%, black 35%, rgba(0,0,0,.6) 60%, transparent 100%);
+      filter: drop-shadow(0 2px 12px rgba(180,140,80,.18)) brightness(1.06) contrast(1.04);
+      transition: all .4s ease;
+    }
+    .logo-bonito:hover {
+      filter: drop-shadow(0 4px 18px rgba(180,140,80,.28)) brightness(1.1) contrast(1.06);
+      transform: scale(1.03);
+    }
+    /* Logo footer (invertido sobre fondo oscuro) */
+    .logo-img { mix-blend-mode: multiply; }
+
+    /* Animaciones entrada */
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+    @keyframes floatA   { 0%,100% { transform:translateY(0)   rotate(-5deg); } 50% { transform:translateY(-12px) rotate(-5deg); } }
+    @keyframes floatB   { 0%,100% { transform:translateY(0)   rotate(0deg);  } 50% { transform:translateY(-16px) rotate(0deg);  } }
+    @keyframes floatC   { 0%,100% { transform:translateY(0)   rotate(5deg);  } 50% { transform:translateY(-10px) rotate(5deg);  } }
+    @keyframes slideRight { from { transform:translateX(110%); } to { transform:translateX(0); } }
+    @keyframes scaleIn  { from { opacity:0; transform:scale(0.94); } to { opacity:1; transform:scale(1); } }
+
+    .anim-fu  { animation: fadeUp  0.75s cubic-bezier(.22,.68,0,1.2) forwards; opacity:0; }
+    .anim-fi  { animation: fadeIn  0.6s ease forwards; opacity:0; }
+    .d1 { animation-delay:.1s; } .d2 { animation-delay:.3s; }
+    .d3 { animation-delay:.5s; } .d4 { animation-delay:.7s; } .d5 { animation-delay:.9s; }
+
+    .img-float-a { animation: floatA 5s ease-in-out infinite; }
+    .img-float-b { animation: floatB 6s ease-in-out infinite; animation-delay:.8s; }
+    .img-float-c { animation: floatC 4.5s ease-in-out infinite; animation-delay:.4s; }
+
+    /* Reveal on scroll — spatial depth entry (VR / spatial-computing style) */
+    .reveal {
+      opacity: 0;
+      transform: perspective(1400px) translateZ(-140px) translateY(30px) rotateX(7deg);
+      transition: opacity 1.1s cubic-bezier(.25,.46,.45,.94), transform 1.3s cubic-bezier(.22,.68,0,1.08);
+      will-change: transform, opacity;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: perspective(1400px) translateZ(0) translateY(0) rotateX(0deg);
+    }
+    .reveal.d1 { transition-delay: .10s; }
+    .reveal.d2 { transition-delay: .24s; }
+    .reveal.d3 { transition-delay: .38s; }
+
+    /* Navbar */
+    .nav-bg { background: rgba(249,246,240,0); backdrop-filter: blur(0px); transition: all .35s ease; }
+    .nav-bg.solid { background: rgba(249,246,240,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid #EDE4D7; }
+
+    /* Product card */
+    .pcard { transition: transform .3s ease; }
+    .pcard:hover { transform: translateY(-4px); }
+    .pcard .pimg  { transition: transform .55s cubic-bezier(.25,.46,.45,.94); }
+    .pcard:hover .pimg { transform: scale(1.06); }
+    .pcard .padd  { opacity:0; transform:translateY(10px); transition: opacity .25s ease, transform .25s ease; }
+    .pcard:hover .padd { opacity:1; transform:translateY(0); }
+
+    /* Filter pills */
+    .fpill { border: 1px solid #D5C9BB; color: #9E8E7E; transition: all .2s ease; cursor:pointer; }
+    .fpill:hover { border-color: #7A9E7E; color: #7A9E7E; }
+    .fpill.on { background: #252320; border-color: #252320; color: #F9F6F0; }
+
+    /* Buttons */
+    .btn-dark { background:#252320; color:#F9F6F0; transition: background .25s; }
+    .btn-dark:hover { background:#3D3830; }
+    .btn-sage-fill { background:#7A9E7E; color:#fff; transition: background .25s; }
+    .btn-sage-fill:hover { background:#5E8561; }
+    .btn-outline { border:1px solid #252320; color:#252320; transition: all .25s; }
+    .btn-outline:hover { background:#252320; color:#F9F6F0; }
+
+    /* Cart */
+    .cart-panel { transform:translateX(110%); transition: transform .38s cubic-bezier(.25,.46,.45,.94); }
+    .cart-panel.open { transform:translateX(0); }
+    .cart-overlay { opacity:0; pointer-events:none; transition: opacity .3s ease; }
+    .cart-overlay.open { opacity:1; pointer-events:all; }
+
+    /* Quiz options */
+    .qopt { border:1px solid #DDD5C8; cursor:pointer; transition: all .2s ease; }
+    .qopt:hover { border-color:#7A9E7E; background:rgba(122,158,126,.06); }
+    .qopt:active { transform:scale(.97); }
+
+    /* Section divider */
+    .divider { width:40px; height:1px; background:#C8B9A8; margin:0 auto; }
+
+    /* ── SPATIAL / VR ─────────────────────────────────────── */
+    #space-bg {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.48;
+    }
+    /* Custom glowing cursor orb */
+    #cursor-orb {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      width: 46px; height: 46px;
+      margin-left: -23px; margin-top: -23px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122,158,126,.42) 0%, rgba(122,158,126,.10) 48%, transparent 70%);
+      mix-blend-mode: multiply;
+      transition: width .28s ease, height .28s ease, margin .28s ease, background .28s ease;
+      will-change: left, top;
+    }
+    #cursor-orb.big {
+      width: 80px; height: 80px;
+      margin-left: -40px; margin-top: -40px;
+      background: radial-gradient(circle, rgba(122,158,126,.22) 0%, rgba(122,158,126,.05) 48%, transparent 70%);
+    }
+    /* Warp beam that sweeps across top of section on reveal */
+    @keyframes warpBeam {
+      0%   { opacity: .7; transform: scaleX(0); transform-origin: left center; }
+      55%  { opacity: .5; transform: scaleX(1); transform-origin: left center; }
+      100% { opacity: 0;  transform: scaleX(1); transform-origin: right center; }
+    }
+    .warp-enter::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent 0%, rgba(122,158,126,.8) 40%, rgba(180,160,120,.6) 70%, transparent 100%);
+      animation: warpBeam 1s ease forwards;
+      pointer-events: none;
+      z-index: 5;
+    }
+    /* Hero products: combined tilt + parallax via JS */
+    .hero-products { will-change: transform; }
+    /* Product cards: 3D-capable */
+    .pcard { transform-style: preserve-3d; will-change: transform; }
+
+    /* ── MOBILE ────────────────────────────────────── */
+    @media (max-width: 767px) {
+
+      /* Navbar: logo más pequeño para que quepa en h-[68px] */
+      .logo-bonito { height: 52px !important; max-width: 160px !important; }
+
+      /* Hero: una sola columna, productos arriba más compactos */
+      .hero-products { height: 260px !important; }
+      .hero-products .img-float-a { left: 2% !important; bottom: 4% !important; }
+      .hero-products .img-float-a img { width: 78px !important; }
+      .hero-products .img-float-b { top: 4% !important; }
+      .hero-products .img-float-b img { width: 108px !important; }
+      .hero-products .img-float-c { right: 2% !important; bottom: 4% !important; }
+      .hero-products .img-float-c img { width: 78px !important; }
+
+      /* Catálogo: botón "agregar" siempre visible en touch */
+      .pcard .padd { opacity: 1 !important; transform: translateY(0) !important; }
+      .pcard:hover { transform: none; }
+
+      /* Filtros: scroll horizontal en mobile */
+      .filters-wrap {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        justify-content: flex-start !important;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .filters-wrap::-webkit-scrollbar { display: none; }
+      .filters-wrap .fpill { flex-shrink: 0; }
+
+      /* Acerca de: tarjeta flotante en flujo normal en mobile */
+      .about-card-float {
+        position: static !important;
+        margin-top: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .about-card-float p:first-child { font-size: 1.4rem !important; }
+
+      /* Cart: full screen en mobile */
+      #cart-pan { max-width: 100% !important; }
+
+      /* Secciones: padding reducido */
+      .section-py { padding-top: 4rem !important; padding-bottom: 4rem !important; }
+
+      /* Botones hero: ancho completo */
+      .hero-btns { flex-direction: column !important; }
+      .hero-btns a { width: 100% !important; justify-content: center; }
+
+      /* Trust bar: 2x2 grid */
+      .trust-bar { display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px !important; }
+      .trust-bar .trust-sep { display: none !important; }
+
+      /* Featured: mejor separación */
+      .featured-grid { gap: 2rem !important; }
+
+      /* Quiz: opciones más compactas */
+      .qopt { padding: 14px 10px !important; }
+
+      /* ── MOBILE: efectos optimizados para iOS/Safari ── */
+      /* Partículas: mucho más ligeras en mobile */
+      #space-bg { opacity: 0.20 !important; }
+      /* Reveal: sin perspectiva 3D — Safari iOS la renderiza con jitter */
+      .reveal {
+        transform: translateY(24px) !important;
+        transition: opacity .85s ease, transform .9s cubic-bezier(.22,.68,0,1.1) !important;
+      }
+      .reveal.in { transform: translateY(0) !important; }
+      /* Flotantes del hero: translate3d fuerza GPU compositing en iOS */
+      @keyframes floatA {
+        0%,100% { transform: translate3d(0,0,0) rotate(-4deg); }
+        50%      { transform: translate3d(0,-9px,0) rotate(-4deg); }
+      }
+      @keyframes floatB {
+        0%,100% { transform: translate3d(0,0,0) rotate(0deg); }
+        50%      { transform: translate3d(0,-12px,0) rotate(0deg); }
+      }
+      @keyframes floatC {
+        0%,100% { transform: translate3d(0,0,0) rotate(4deg); }
+        50%      { transform: translate3d(0,-8px,0) rotate(4deg); }
+      }
+      /* Pcard: will-change auto en mobile (ahorra memoria GPU) */
+      .pcard { will-change: auto !important; transform-style: flat !important; }
+    }
+
+    /* Touch devices: siempre mostrar botón agregar */
+    @media (hover: none) {
+      .pcard .padd { opacity: 1 !important; transform: translateY(0) !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════ NAVBAR ════════════════ -->
+<header id="nav" class="nav-bg fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-[68px] md:h-[76px]">
+
+    <a href="#" class="flex-shrink-0">
+      <img src="fotos qura/qura logo bonito.png" alt="Qura" class="logo-bonito h-24 w-auto object-contain" style="max-width:240px"/>
+    </a>
+
+    <ul class="hidden md:flex items-center gap-10">
+      <li><a href="#catalogo" class="text-[13px] tracking-wide text-ink/70 hover:text-ink transition-colors">Catálogo</a></li>
+      <li><a href="#quiz"     class="text-[13px] tracking-wide text-ink/70 hover:text-ink transition-colors">Ritual Quiz</a></li>
+      <li><a href="#nosotras" class="text-[13px] tracking-wide text-ink/70 hover:text-ink transition-colors">Nosotras</a></li>
+    </ul>
+
+    <div class="flex items-center gap-2 md:gap-3">
+      <a href="https://wa.me/573214101952" target="_blank"
+         class="hidden md:inline-flex items-center gap-1.5 text-[13px] text-sage font-medium hover:text-[#5E8561] transition-colors">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.044 23.13a.75.75 0 00.919.92l5.39-1.51A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.876 0-3.638-.49-5.163-1.35l-.37-.214-3.838 1.076 1.053-3.748-.235-.381A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        WhatsApp
+      </a>
+      <button onclick="openCart()" class="relative p-2 text-ink/70 hover:text-sage transition-colors" aria-label="Carrito">
+        <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-sage text-white text-[9px] font-semibold w-[18px] h-[18px] rounded-full items-center justify-center hidden">0</span>
+      </button>
+      <button onclick="toggleMenu()" class="md:hidden p-2 text-ink/70" aria-label="Menú">
+        <svg id="icon-menu" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-beige bg-cream/98 px-6 py-6 flex flex-col gap-5 md:hidden">
+    <a href="#catalogo" onclick="toggleMenu()" class="text-[15px] text-ink tracking-wide">Catálogo</a>
+    <a href="#quiz"     onclick="toggleMenu()" class="text-[15px] text-ink tracking-wide">Ritual Quiz</a>
+    <a href="#nosotras" onclick="toggleMenu()" class="text-[15px] text-ink tracking-wide">Nosotras</a>
+    <a href="https://wa.me/573214101952" target="_blank" class="flex items-center gap-2 text-sage text-[13px] font-medium">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.044 23.13a.75.75 0 00.919.92l5.39-1.51A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.876 0-3.638-.49-5.163-1.35l-.37-.214-3.838 1.076 1.053-3.748-.235-.381A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      321 410 1952
+    </a>
+  </div>
+</header>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="relative min-h-screen flex items-center overflow-hidden pt-16"
+         style="background: linear-gradient(160deg, #EDE4D7 0%, #F3EDE3 45%, #F9F6F0 100%);">
+
+  <!-- blobs decorativos -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-[600px] h-[600px] rounded-full opacity-30"
+         style="background:radial-gradient(circle,#A8C4AB 0%,transparent 70%)"></div>
+    <div class="absolute -bottom-10 -left-20 w-[500px] h-[500px] rounded-full opacity-20"
+         style="background:radial-gradient(circle,#C9A89C 0%,transparent 70%)"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-6 md:px-12 w-full grid md:grid-cols-2 gap-8 items-center py-20 md:py-0 min-h-screen">
+
+    <!-- Texto -->
+    <div class="flex flex-col gap-7 order-2 md:order-1 text-center md:text-left">
+      <p class="anim-fu d1 text-[11px] tracking-[.35em] uppercase text-warm-gray font-medium">
+        Orgánico &nbsp;·&nbsp; Natural &nbsp;·&nbsp; Artesanal
+      </p>
+
+      <h1 class="anim-fu d2 font-serif leading-[1.08] text-soft-black" style="font-size:clamp(3rem,6.5vw,5.5rem)">
+        Tu ritual de<br/>
+        <em class="not-italic text-sage">cuidado</em><br/>
+        natural.
+      </h1>
+
+      <p class="anim-fu d3 text-[14px] leading-relaxed text-ink/60 max-w-sm mx-auto md:mx-0">
+        Cosméticos artesanales con ingredientes orgánicos que nutren, transforman
+        y acompañan tu piel en cada etapa.
+      </p>
+
+      <div class="hero-btns anim-fu d4 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+        <a href="#catalogo"
+           class="btn-dark inline-flex items-center justify-center px-8 py-4 text-[13px] font-medium tracking-wide rounded-none">
+          Explorar rituales
+        </a>
+        <a href="https://wa.me/573214101952?text=✨ Hola Qura, me gustaría conocer sus productos"
+           target="_blank"
+           class="btn-outline inline-flex items-center justify-center gap-2 px-7 py-4 text-[13px] font-medium tracking-wide rounded-none">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.044 23.13a.75.75 0 00.919.92l5.39-1.51A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.876 0-3.638-.49-5.163-1.35l-.37-.214-3.838 1.076 1.053-3.748-.235-.381A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Hablar con Qura
+        </a>
+      </div>
+
+      <div class="anim-fi d5 flex items-center gap-3 justify-center md:justify-start">
+        <div class="flex -space-x-2">
+          <div class="w-8 h-8 rounded-full border-2 border-cream" style="background:#C9A89C"></div>
+          <div class="w-8 h-8 rounded-full border-2 border-cream" style="background:#7A9E7E"></div>
+          <div class="w-8 h-8 rounded-full border-2 border-cream" style="background:#C8B9A8"></div>
+        </div>
+        <p class="text-[13px] text-warm-gray"><strong class="text-soft-black font-medium">+500</strong> clientas felices</p>
+      </div>
+    </div>
+
+    <!-- Productos flotantes — solo imágenes producto limpio -->
+    <div class="hero-products relative flex items-center justify-center h-[380px] md:h-[580px] order-1 md:order-2">
+      <!-- Círculo decorativo de fondo -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="w-[280px] h-[280px] md:w-[400px] md:h-[400px] rounded-full border border-beige/80"></div>
+        <div class="absolute w-[220px] h-[220px] md:w-[320px] md:h-[320px] rounded-full"
+             style="background:rgba(237,228,215,0.45)"></div>
+      </div>
+
+      <!-- Producto izquierda: Aceite Yoga Facial -->
+      <div class="img-float-a absolute" style="left:4%;bottom:8%">
+        <img src="fotos qura/aceite yoga facial.png" alt="Aceite Yoga Facial"
+             class="w-24 md:w-32 object-contain drop-shadow-2xl" style="filter:drop-shadow(0 20px 30px rgba(0,0,0,.18))"/>
+      </div>
+
+      <!-- Producto centro: Elixir de Rosas (protagonista — arriba y centrado) -->
+      <div class="img-float-b absolute" style="left:50%;top:8%;transform:translateX(-50%)">
+        <img src="fotos qura/elixir de rosas.png" alt="Eternal Elixir"
+             class="w-40 md:w-52 object-contain" style="filter:drop-shadow(0 24px 36px rgba(0,0,0,.20))"/>
+      </div>
+
+      <!-- Producto derecha: Aceite Limpiador -->
+      <div class="img-float-c absolute" style="right:4%;bottom:8%">
+        <img src="fotos qura/aceite limpiador facial.png" alt="Aceite Limpiador"
+             class="w-24 md:w-32 object-contain drop-shadow-2xl" style="filter:drop-shadow(0 20px 30px rgba(0,0,0,.18))"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 anim-fi d5">
+    <p class="text-[10px] tracking-[.3em] uppercase" style="color:rgba(158,142,126,.5)">Descubrir</p>
+    <div class="overflow-hidden h-8 w-px" style="background:rgba(158,142,126,.2)">
+      <div style="width:1px;height:100%;background:#9E8E7E;animation:slideDown 1.4s ease infinite">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TRUST BAR ════════════════ -->
+<div class="border-y border-beige bg-cream/70 py-5 overflow-hidden">
+  <div class="trust-bar flex items-center justify-center flex-wrap gap-8 md:gap-16 px-6 text-center">
+    <div class="flex items-center gap-2.5">
+      <span class="text-xl">🌿</span>
+      <span class="text-[12px] tracking-widest uppercase text-warm-gray font-medium">100% Natural</span>
+    </div>
+    <div class="trust-sep hidden md:block w-px h-4 bg-beige"></div>
+    <div class="flex items-center gap-2.5">
+      <span class="text-xl">🧴</span>
+      <span class="text-[12px] tracking-widest uppercase text-warm-gray font-medium">Fórmulas Artesanales</span>
+    </div>
+    <div class="trust-sep hidden md:block w-px h-4 bg-beige"></div>
+    <div class="flex items-center gap-2.5">
+      <span class="text-xl">💚</span>
+      <span class="text-[12px] tracking-widest uppercase text-warm-gray font-medium">Vegano · Cruelty-Free</span>
+    </div>
+    <div class="trust-sep hidden md:block w-px h-4 bg-beige"></div>
+    <div class="flex items-center gap-2.5">
+      <span class="text-xl">📦</span>
+      <span class="text-[12px] tracking-widest uppercase text-warm-gray font-medium">Entrega en Bogotá</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ PRODUCTOS ESTRELLA ════════════════ -->
+<section class="section-py py-24 px-6 md:px-12 bg-cream">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="text-[11px] tracking-[.35em] uppercase text-warm-gray font-medium mb-4">Lo más amado</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-soft-black">Productos estrella</h2>
+      <div class="divider mt-6"></div>
+    </div>
+
+    <div class="featured-grid grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
+
+      <!-- Sérum Vitamina C -->
+      <div class="reveal d1 group flex flex-col items-center text-center gap-5 p-8 bg-beige/20 hover:bg-beige/40 transition-colors">
+        <div class="relative w-48 h-56 flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full opacity-30" style="background:radial-gradient(#F0D98E,transparent 70%)"></div>
+          <img src="fotos qura/serum vitamina c.png" alt="Sérum Vitamina C"
+               class="relative w-40 object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div>
+          <span class="text-[10px] tracking-[.25em] uppercase px-3 py-1 bg-soft-black/5 text-warm-gray font-medium">Estrella ✨</span>
+          <h3 class="font-serif text-[1.6rem] text-soft-black mt-3 mb-1">Sérum Vitamina C</h3>
+          <p class="text-[13px] text-warm-gray mb-3">Ilumina · Unifica · Antioxidante — 50 ml</p>
+          <p class="font-serif text-2xl text-soft-black">$88.000</p>
+        </div>
+        <p class="text-[12px] text-ink/50 leading-relaxed max-w-[240px]">
+          Reduce manchas, aclara el tono y nutre con ingredientes orgánicos. Uso nocturno.
+        </p>
+        <button onclick="addToCart('serum-vitamina-c')"
+                class="btn-outline px-7 py-3 text-[12px] font-medium tracking-wide w-full">
+          Agregar al ritual
+        </button>
+      </div>
+
+      <!-- Elixir de Rosas -->
+      <div class="reveal d2 group flex flex-col items-center text-center gap-5 p-8 bg-beige/20 hover:bg-beige/40 transition-colors">
+        <div class="relative w-48 h-56 flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full opacity-30" style="background:radial-gradient(#F0B8B0,transparent 70%)"></div>
+          <img src="fotos qura/elixir de rosas.png" alt="Eternal Elixir"
+               class="relative w-32 object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div>
+          <span class="text-[10px] tracking-[.25em] uppercase px-3 py-1 bg-soft-black/5 text-warm-gray font-medium">Más Amado 💛</span>
+          <h3 class="font-serif text-[1.6rem] text-soft-black mt-3 mb-1">Eternal Elixir</h3>
+          <p class="text-[13px] text-warm-gray mb-3">Rosas y Arroz — Día · Noche — 50 ml</p>
+          <p class="font-serif text-2xl text-soft-black">$85.000</p>
+        </div>
+        <p class="text-[12px] text-ink/50 leading-relaxed max-w-[240px]">
+          Hidratación avanzada, vitaminización y nutrición. Una fusión que transforma la piel.
+        </p>
+        <button onclick="addToCart('elixir-de-rosas')"
+                class="btn-outline px-7 py-3 text-[12px] font-medium tracking-wide w-full">
+          Agregar al ritual
+        </button>
+      </div>
+
+      <!-- Crema de Arroz -->
+      <div class="reveal d3 group flex flex-col items-center text-center gap-5 p-8 bg-beige/20 hover:bg-beige/40 transition-colors">
+        <div class="relative w-48 h-56 flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full opacity-30" style="background:radial-gradient(#C8DEC9,transparent 70%)"></div>
+          <img src="fotos qura/crema hidratante de arroz.png" alt="Crema Arroz"
+               class="relative w-40 object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div>
+          <span class="text-[10px] tracking-[.25em] uppercase px-3 py-1 bg-soft-black/5 text-warm-gray font-medium">Bestseller 🌿</span>
+          <h3 class="font-serif text-[1.6rem] text-soft-black mt-3 mb-1">Crema de Arroz</h3>
+          <p class="text-[13px] text-warm-gray mb-3">Repara · Nutre — Día · Noche — 50 ml</p>
+          <p class="font-serif text-2xl text-soft-black">$75.000</p>
+        </div>
+        <p class="text-[12px] text-ink/50 leading-relaxed max-w-[240px]">
+          Agua de arroz fermentado que repara la barrera cutánea e hidrata profundamente.
+        </p>
+        <button onclick="addToCart('crema-hidratante-arroz')"
+                class="btn-outline px-7 py-3 text-[12px] font-medium tracking-wide w-full">
+          Agregar al ritual
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ CATÁLOGO ════════════════ -->
+<section id="catalogo" class="section-py py-24 px-6 md:px-12" style="background:#F4EFE7">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="text-[11px] tracking-[.35em] uppercase text-warm-gray font-medium mb-4">Catálogo Qura</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-soft-black">Encuentra tu ritual</h2>
+      <p class="text-[13px] text-ink/50 mt-4 max-w-xs mx-auto leading-relaxed">
+        Elige por lo que tu piel necesita hoy.
+      </p>
+      <div class="divider mt-6"></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-wrap flex flex-wrap gap-2 justify-center mb-12 reveal">
+      <button onclick="filterCat('todos')"             class="fpill on px-5 py-2 text-[11px] tracking-widest uppercase font-medium" data-f="todos">Todos</button>
+      <button onclick="filterCat('hidratacion')"       class="fpill px-5 py-2 text-[11px] tracking-widest uppercase font-medium" data-f="hidratacion">💧 Hidratación</button>
+      <button onclick="filterCat('luminosidad')"       class="fpill px-5 py-2 text-[11px] tracking-widest uppercase font-medium" data-f="luminosidad">✨ Luminosidad</button>
+      <button onclick="filterCat('ritual-facial')"     class="fpill px-5 py-2 text-[11px] tracking-widest uppercase font-medium" data-f="ritual-facial">🌿 Ritual Facial</button>
+      <button onclick="filterCat('antiacne')"          class="fpill px-5 py-2 text-[11px] tracking-widest uppercase font-medium" data-f="antiacne">🍃 Anti Acné</button>
+      <button onclick="filterCat('jabones')"           class="fpill px-5 py-2 text-[11px] tracking-widest uppercase font-medium" data-f="jabones">🧼 Jabones</button>
+      <button onclick="filterCat('aceites-corporales')"class="fpill px-5 py-2 text-[11px] tracking-widest uppercase font-medium" data-f="aceites-corporales">🫶 Aceites Corporales</button>
+    </div>
+
+    <div id="cat-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5"></div>
+    <p id="cat-count" class="text-center text-[11px] text-warm-gray mt-10 tracking-wide"></p>
+  </div>
+</section>
+
+<!-- ════════════════ QUIZ ════════════════ -->
+<section id="quiz" class="section-py py-24 px-6 md:px-12 bg-cream">
+  <div class="max-w-lg mx-auto">
+    <div class="text-center mb-12 reveal">
+      <p class="text-[11px] tracking-[.35em] uppercase text-warm-gray font-medium mb-4">Quiz de Ritual</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-soft-black">¿Qué necesita<br/>tu piel hoy?</h2>
+      <p class="text-[13px] text-ink/50 mt-4">3 preguntas · Resultado personalizado</p>
+      <div class="divider mt-6"></div>
+    </div>
+
+    <div class="bg-beige/30 border border-beige p-8 md:p-12 reveal">
+
+      <!-- Step 0 -->
+      <div id="qs0" class="qstep">
+        <div class="mb-7">
+          <div class="flex justify-between text-[11px] text-warm-gray mb-2.5"><span>1 / 3</span><span>33%</span></div>
+          <div class="w-full h-[1px] bg-beige"><div class="h-full bg-sage" style="width:33%"></div></div>
+        </div>
+        <h3 class="font-serif text-[1.5rem] text-soft-black mb-7 leading-snug">¿Cómo es tu tipo de piel?</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="qa(0,'seca')"     class="qopt p-5 flex flex-col items-center gap-2"><span class="text-2xl">🌵</span><span class="text-[13px] font-medium text-soft-black">Seca</span></button>
+          <button onclick="qa(0,'grasa')"    class="qopt p-5 flex flex-col items-center gap-2"><span class="text-2xl">✨</span><span class="text-[13px] font-medium text-soft-black">Grasa / Acné</span></button>
+          <button onclick="qa(0,'mixta')"    class="qopt p-5 flex flex-col items-center gap-2"><span class="text-2xl">🌿</span><span class="text-[13px] font-medium text-soft-black">Mixta</span></button>
+          <button onclick="qa(0,'sensible')" class="qopt p-5 flex flex-col items-center gap-2"><span class="text-2xl">🌸</span><span class="text-[13px] font-medium text-soft-black">Sensible</span></button>
+        </div>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="qs1" class="qstep hidden">
+        <div class="mb-7">
+          <div class="flex justify-between text-[11px] text-warm-gray mb-2.5"><span>2 / 3</span><span>66%</span></div>
+          <div class="w-full h-[1px] bg-beige"><div class="h-full bg-sage" style="width:66%"></div></div>
+        </div>
+        <h3 class="font-serif text-[1.5rem] text-soft-black mb-7 leading-snug">¿Cuál es tu objetivo?</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="qa(1,'hidratacion')" class="qopt p-5 flex flex-col items-center gap-2"><span class="text-2xl">💧</span><span class="text-[13px] font-medium text-soft-black text-center">Hidratación profunda</span></button>
+          <button onclick="qa(1,'luminosidad')" class="qopt p-5 flex flex-col items-center gap-2"><span class="text-2xl">☀️</span><span class="text-[13px] font-medium text-soft-black text-center">Iluminar y unificar</span></button>
+          <button onclick="qa(1,'antiacne')"    class="qopt p-5 flex flex-col items-center gap-2"><span class="text-2xl">🍃</span><span class="text-[13px] font-medium text-soft-black text-center">Controlar imperfecciones</span></button>
+          <button onclick="qa(1,'ritual')"      class="qopt p-5 flex flex-col items-center gap-2"><span class="text-2xl">🛁</span><span class="text-[13px] font-medium text-soft-black text-center">Ritual de bienestar</span></button>
+        </div>
+        <button onclick="qb(1)" class="mt-6 text-[11px] text-warm-gray hover:text-soft-black transition-colors underline underline-offset-2">← Volver</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="qs2" class="qstep hidden">
+        <div class="mb-7">
+          <div class="flex justify-between text-[11px] text-warm-gray mb-2.5"><span>3 / 3</span><span>100%</span></div>
+          <div class="w-full h-[1px] bg-beige"><div class="h-full bg-sage" style="width:100%"></div></div>
+        </div>
+        <h3 class="font-serif text-[1.5rem] text-soft-black mb-7 leading-snug">¿Cuánto tiempo tienes?</h3>
+        <div class="flex flex-col gap-3">
+          <button onclick="qa(2,'rapido')" class="qopt p-4 flex items-center gap-4 text-left"><span class="text-2xl">⚡</span><div><p class="text-[13px] font-medium text-soft-black">5 minutos</p><p class="text-[11px] text-warm-gray">Lo básico y efectivo</p></div></button>
+          <button onclick="qa(2,'medio')"  class="qopt p-4 flex items-center gap-4 text-left"><span class="text-2xl">🕐</span><div><p class="text-[13px] font-medium text-soft-black">10 minutos</p><p class="text-[11px] text-warm-gray">Una rutina completa</p></div></button>
+          <button onclick="qa(2,'full')"   class="qopt p-4 flex items-center gap-4 text-left"><span class="text-2xl">🛁</span><div><p class="text-[13px] font-medium text-soft-black">Me encanta consentirme</p><p class="text-[11px] text-warm-gray">El ritual completo</p></div></button>
+        </div>
+        <button onclick="qb(2)" class="mt-6 text-[11px] text-warm-gray hover:text-soft-black transition-colors underline underline-offset-2">← Volver</button>
+      </div>
+
+      <!-- Results -->
+      <div id="qr" class="hidden">
+        <div class="text-center mb-8">
+          <p class="text-3xl mb-3">✨</p>
+          <h3 class="font-serif text-2xl text-soft-black mb-2">Tu ritual ideal</h3>
+          <p class="text-[12px] text-warm-gray">Estos productos son perfectos para ti:</p>
+        </div>
+        <div id="qr-items" class="flex flex-col gap-3 mb-8"></div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="#catalogo" class="btn-dark flex-1 text-center px-6 py-3.5 text-[12px] font-medium tracking-wide">Ver catálogo completo</a>
+          <button onclick="resetQ()" class="btn-outline flex-1 px-6 py-3.5 text-[12px] font-medium tracking-wide">Repetir quiz</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ ACERCA DE QURA ════════════════ -->
+<section id="nosotras" class="section-py py-28 px-6 md:px-12 overflow-hidden" style="background: linear-gradient(160deg, #EDE4D7 0%, #F4EFE7 60%, #F9F6F0 100%);">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 md:gap-24 items-center">
+
+    <!-- Texto -->
+    <div class="flex flex-col gap-8 reveal">
+      <div>
+        <p class="text-[11px] tracking-[.35em] uppercase text-warm-gray font-medium mb-4">Nuestra historia</p>
+        <h2 class="font-serif text-4xl md:text-5xl text-soft-black leading-tight">Acerca de<br/><em class="not-italic text-sage">Qura</em></h2>
+        <div class="w-10 h-px bg-warm-gray/40 mt-6"></div>
+      </div>
+
+      <div class="flex flex-col gap-5 text-[14px] leading-[1.85] text-ink/65">
+        <p>
+          Nuestra marca representa décadas de conocimiento adquirido empíricamente, usando elementos naturales que atravesaron procesos metabólicos y se transformaron en micronutrientes que la piel necesita, para preservar su balance natural, evitar los signos del envejecimiento y lucir saludable.
+        </p>
+        <p>
+          Nuestra prioridad es concientizar y animar sobre el cuidado de la piel desde un enfoque 100% orgánico, demostrando a través de nuestros productos que la naturaleza es un poderoso antecedente de salud y belleza.
+        </p>
+        <p>
+          Hemos logrado crear artesanalmente fórmulas magistrales extraordinarias para diferentes condiciones y tipos de piel, que han respondido positivamente, logrando grandes cambios y perpetuando su apariencia y bienestar.
+        </p>
+        <p class="font-serif text-[1.1rem] text-soft-black italic leading-snug">
+          "Por medio de nuestros productos queremos cultivar el amor propio como ingrediente principal de nuestra rutina del cuidado de la piel."
+        </p>
+      </div>
+
+      <a href="https://wa.me/573214101952?text=✨ Hola Qura, quiero saber más sobre sus productos"
+         target="_blank"
+         class="btn-sage-fill self-start inline-flex items-center gap-2 px-8 py-4 text-[13px] font-medium tracking-wide">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.044 23.13a.75.75 0 00.919.92l5.39-1.51A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.876 0-3.638-.49-5.163-1.35l-.37-.214-3.838 1.076 1.053-3.748-.235-.381A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Conoce más sobre Qura
+      </a>
+    </div>
+
+    <!-- Visual lado derecho -->
+    <div class="reveal d2 flex flex-col gap-6">
+
+      <!-- Imagen principal + imagen flotante -->
+      <div class="relative">
+        <!-- Fondo decorativo -->
+        <div class="absolute -top-6 -right-6 w-64 h-64 rounded-full opacity-20 pointer-events-none"
+             style="background:radial-gradient(#7A9E7E, transparent 70%)"></div>
+
+        <!-- Foto grande -->
+        <div class="relative overflow-hidden bg-beige/50" style="aspect-ratio:4/5">
+          <img src="fotos qura/aceite yoga facial 2.png" alt="Qura productos naturales"
+               class="w-full h-full object-cover"/>
+          <!-- Overlay sutil -->
+          <div class="absolute inset-0 pointer-events-none"
+               style="background:linear-gradient(to top, rgba(249,246,240,.3) 0%, transparent 60%)"></div>
+        </div>
+
+        <!-- Tarjeta flotante -->
+        <div class="about-card-float absolute -bottom-6 -left-6 bg-cream p-5 shadow-xl max-w-[200px]">
+          <p class="font-serif text-3xl text-sage mb-1">100%</p>
+          <p class="text-[11px] tracking-widest uppercase text-warm-gray font-medium">Ingredientes<br/>Orgánicos</p>
+        </div>
+      </div>
+
+      <!-- 3 pilares -->
+      <div class="grid grid-cols-3 gap-3 mt-4">
+        <div class="bg-cream/80 p-4 text-center border border-beige/60">
+          <p class="font-serif text-2xl text-soft-black mb-1">🌿</p>
+          <p class="text-[10px] tracking-wide uppercase text-warm-gray">Años de<br/>experiencia</p>
+        </div>
+        <div class="bg-cream/80 p-4 text-center border border-beige/60">
+          <p class="font-serif text-2xl text-soft-black mb-1">21</p>
+          <p class="text-[10px] tracking-wide uppercase text-warm-gray">Fórmulas<br/>Magistrales</p>
+        </div>
+        <div class="bg-cream/80 p-4 text-center border border-beige/60">
+          <p class="font-serif text-2xl text-soft-black mb-1">+500</p>
+          <p class="text-[10px] tracking-wide uppercase text-warm-gray">Clientas<br/>Felices</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <!-- CTA band verde -->
+  <div class="bg-sage py-20 px-6 text-center">
+    <p class="text-[11px] tracking-[.35em] uppercase font-medium mb-4" style="color:rgba(255,255,255,.55)">¿Lista para empezar?</p>
+    <h2 class="font-serif text-3xl md:text-5xl text-white mb-8 leading-tight">Tu ritual te está esperando.</h2>
+    <a href="https://wa.me/573214101952?text=✨ Hola Qura, quiero conocer más sobre sus productos"
+       target="_blank"
+       class="inline-flex items-center gap-2.5 bg-white text-sage px-9 py-4 text-[13px] font-medium hover:bg-cream transition-colors tracking-wide">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.044 23.13a.75.75 0 00.919.92l5.39-1.51A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.876 0-3.638-.49-5.163-1.35l-.37-.214-3.838 1.076 1.053-3.748-.235-.381A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Escríbenos ahora
+    </a>
+  </div>
+
+  <!-- Footer main -->
+  <div class="bg-soft-black" style="color:rgba(255,255,255,.55)">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div class="flex flex-col gap-5">
+        <img src="fotos qura/otro logo de qura.png" alt="Qura"
+             class="logo-img h-9 w-auto object-contain self-start brightness-0 invert opacity-80"/>
+        <p class="text-[13px] leading-relaxed max-w-xs">
+          Cosméticos artesanales con ingredientes orgánicos para tu ritual de autocuidado natural.
+        </p>
+        <a href="https://wa.me/573214101952" target="_blank"
+           class="text-[13px] text-sage-light hover:text-white transition-colors font-medium">
+          321 410 1952
+        </a>
+      </div>
+      <div class="flex flex-col gap-4">
+        <h4 class="text-[10px] tracking-[.3em] uppercase" style="color:rgba(255,255,255,.3)">Explorar</h4>
+        <ul class="flex flex-col gap-3">
+          <li><a href="#catalogo" class="text-[13px] hover:text-white transition-colors">Catálogo completo</a></li>
+          <li><a href="#quiz"     class="text-[13px] hover:text-white transition-colors">Ritual Quiz</a></li>
+          <li><a href="#nosotras" class="text-[13px] hover:text-white transition-colors">Nosotras</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-4">
+        <h4 class="text-[10px] tracking-[.3em] uppercase" style="color:rgba(255,255,255,.3)">Pago y entrega</h4>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[11px] px-3 py-1.5 border" style="border-color:rgba(255,255,255,.12)">Nequi</span>
+          <span class="text-[11px] px-3 py-1.5 border" style="border-color:rgba(255,255,255,.12)">Bancolombia</span>
+          <span class="text-[11px] px-3 py-1.5 border" style="border-color:rgba(255,255,255,.12)">Efectivo</span>
+        </div>
+        <p class="text-[12px] mt-2">📍 Bogotá, Colombia</p>
+      </div>
+    </div>
+    <div class="border-t px-6 py-5 text-center text-[11px]"
+         style="border-color:rgba(255,255,255,.07);color:rgba(255,255,255,.22)">
+      © 2025 Qura · Todos los derechos reservados · Hecho con amor en Colombia 🇨🇴
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════ CART DRAWER ════════════════ -->
+<div id="cart-ov"     class="cart-overlay fixed inset-0 z-50" style="background:rgba(37,35,32,.4)" onclick="closeCart()"></div>
+<aside id="cart-pan"  class="cart-panel fixed right-0 top-0 bottom-0 z-50 w-full max-w-[420px] bg-cream flex flex-col shadow-2xl">
+  <div class="flex items-center justify-between px-6 py-5 border-b border-beige">
+    <div>
+      <h2 class="font-serif text-xl text-soft-black">Mi Ritual</h2>
+      <p id="cart-lbl" class="text-[11px] text-warm-gray mt-0.5">0 productos</p>
+    </div>
+    <button onclick="closeCart()" class="p-2 text-warm-gray hover:text-soft-black transition-colors">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="flex-1 overflow-y-auto px-6 py-4">
+    <div id="cart-empty-state" class="flex flex-col items-center justify-center h-full gap-4 text-center">
+      <div class="w-14 h-14 rounded-full bg-beige flex items-center justify-center">
+        <svg width="20" height="20" fill="none" stroke="#9E8E7E" stroke-width="1.4" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      </div>
+      <p class="text-[13px] text-warm-gray">Tu ritual está vacío</p>
+      <button onclick="closeCart()" class="text-[11px] text-sage underline underline-offset-2">Explorar productos</button>
+    </div>
+    <ul id="cart-list" class="flex-col gap-4 hidden"></ul>
+  </div>
+
+  <div id="cart-foot" class="border-t border-beige px-6 py-6 flex-col gap-4 hidden">
+    <div class="flex items-center justify-between">
+      <span class="text-[13px] text-ink/60">Total aproximado</span>
+      <span id="cart-tot" class="font-serif text-xl text-soft-black"></span>
+    </div>
+    <a id="wa-btn" href="#" target="_blank"
+       class="btn-sage-fill flex items-center justify-center gap-2 px-6 py-4 text-[13px] font-medium tracking-wide w-full">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.044 23.13a.75.75 0 00.919.92l5.39-1.51A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.876 0-3.638-.49-5.163-1.35l-.37-.214-3.838 1.076 1.053-3.748-.235-.381A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Separar por WhatsApp ✨
+    </a>
+    <button onclick="clearCart()"
+            class="text-[11px] text-warm-gray hover:text-soft-black transition-colors text-center underline underline-offset-2">
+      Vaciar ritual
+    </button>
+  </div>
+</aside>
+
+<!-- ════════════════ JS ════════════════ -->
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+const PRODS = [
+  {id:'crema-hidratante-arroz',  name:'Crema Hidratante de Arroz', sub:'Repara + Nutre',       price:75000, cat:'hidratacion',       size:'50ml',  uso:'Día - Noche',    i1:'fotos qura/crema hidratante de arroz.png',       i2:null},
+  {id:'elixir-de-rosas',         name:'Eternal Elixir',            sub:'Rosas y Arroz',         price:85000, cat:'hidratacion',       size:'50ml',  uso:'Día - Noche',    i1:'fotos qura/elixir de rosas.png',                 i2:null},
+  {id:'crema-hidratante-pepino', name:'Crema Pepino',              sub:'Calma + Hidrata',       price:68000, cat:'hidratacion',       size:'50ml',  uso:'Día - Noche',    i1:'fotos qura/crema hidratante pepino.png',         i2:'fotos qura/crema hidratante pepino 2.png'},
+  {id:'serum-vitamina-c',        name:'Sérum Vitamina C',          sub:'Ilumina + Unifica',     price:88000, cat:'luminosidad',       size:'50ml',  uso:'Noche',          i1:'fotos qura/serum vitamina c.png',                i2:null,                                               tag:'Estrella'},
+  {id:'exfoliante-mandarina',    name:'Exfoliante Mandarina',      sub:'Renueva + Brilla',      price:58000, cat:'luminosidad',       size:'50ml',  uso:'2–3x semana',    i1:'fotos qura/exfoliante de mandarina.png',         i2:'fotos qura/exfoliante de mandaria 2.png'},
+  {id:'mascarilla-arcilla',      name:'Mascarilla Arcilla Verde',  sub:'Purifica + Equilibra',  price:58000, cat:'ritual-facial',     size:'75ml',  uso:'1–2x semana',    i1:'fotos qura/mascarilla arcilla verde.png',        i2:'fotos qura/mascarilla arcilla verde 2.png'},
+  {id:'aceite-limpiador',        name:'Aceite Limpiador Facial',   sub:'Fórmula Magistral',     price:82000, cat:'ritual-facial',     size:'30ml',  uso:'Noche',          i1:'fotos qura/aceite limpiador facial.png',         i2:'fotos qura/aceite limpiador facial 2.png'},
+  {id:'aceite-yoga',             name:'Aceite Yoga Facial',        sub:'Fórmula Magistral',     price:82000, cat:'ritual-facial',     size:'30ml',  uso:'Noche',          i1:'fotos qura/aceite yoga facial.png',              i2:'fotos qura/aceite yoga facial 2.png'},
+  {id:'crema-antiacne',          name:'Crema Anti Acné',           sub:'Controla + Calma',      price:68000, cat:'antiacne',          size:'50ml',  uso:'Día - Noche',    i1:'fotos qura/crema antiacne 2.png',                i2:'fotos qura/crema antiacne.png'},
+  {id:'jabon-carbon',            name:'Jabón Carbón Activado',     sub:'Desintoxica · Purifica',price:20000, cat:'antiacne',          size:'200g',  uso:'Diario',         i1:'fotos qura/jabon carbon activado 2.png',         i2:'fotos qura/jabon carbon activado.png'},
+  {id:'jabon-azufre',            name:'Jabón Azufre y Té Verde',   sub:'Terapéutico',           price:20000, cat:'antiacne',          size:'200g',  uso:'Diario',         i1:'fotos qura/jabon de azufre y te verde 2.png',    i2:'fotos qura/jabon de azufre y te verde.png'},
+  {id:'jabon-rosas',             name:'Jabón Rosas Silvestres',    sub:'Suavidad · Floral',     price:20000, cat:'jabones',           size:'200g',  uso:'Diario',         i1:'fotos qura/jabon de rosas silvestres.png',       i2:'fotos qura/jabon de rosas silvestres 2.png'},
+  {id:'jabon-avena',             name:'Jabón Avena y Miel',        sub:'Calmante · Nutritivo',  price:20000, cat:'jabones',           size:'200g',  uso:'Diario',         i1:'fotos qura/jabon de avena y miel 2.png',         i2:'fotos qura/jabon de avena y miel.png'},
+  {id:'jabon-zanahoria',         name:'Jabón Zanahoria',           sub:'Ilumina · Vitamínico',  price:20000, cat:'jabones',           size:'200g',  uso:'Diario',         i1:'fotos qura/jabon de zanahoria.png',              i2:'fotos qura/jabon de zanahoria 2.png'},
+  {id:'jabon-naranja',           name:'Jabón Naranja',             sub:'Energizante · Cítrico', price:20000, cat:'jabones',           size:'200g',  uso:'Diario',         i1:'fotos qura/jabon de naranja 2.png',              i2:'fotos qura/jabon de naranja.png'},
+  {id:'jabon-pepino',            name:'Jabón Pepino y Sábila',     sub:'Refrescante',           price:20000, cat:'jabones',           size:'200g',  uso:'Diario',         i1:'fotos qura/jabon pepino y savila.png',           i2:'fotos qura/jabon pepino y savila 2.png'},
+  {id:'jabon-romero',            name:'Jabón Romero',              sub:'Revitalizante · Herbal',price:20000, cat:'jabones',           size:'200g',  uso:'Diario',         i1:'fotos qura/jabon romero 2.png',                  i2:'fotos qura/jabon romero.png'},
+  {id:'aceite-lavanda',          name:'Aceite Corporal Lavanda',   sub:'Relaja · Nutre',        price:48000, cat:'aceites-corporales',size:'250ml', uso:'Post-baño',      i1:'fotos qura/aceite corporal lavanda 2.png',       i2:'fotos qura/aceite corporal lavanda.png'},
+  {id:'aceite-chocolate',        name:'Aceite Corporal Chocolate', sub:'Antioxidante',          price:48000, cat:'aceites-corporales',size:'250ml', uso:'Post-baño',      i1:'fotos qura/aceite corporal chocolate 2.png',     i2:'fotos qura/aceite corporal chocolate.png'},
+  {id:'aceite-naranja-c',        name:'Aceite Corporal Naranja',   sub:'Energizante',           price:48000, cat:'aceites-corporales',size:'250ml', uso:'Mañana o noche', i1:'fotos qura/aceite corporal de naranja 2.png',    i2:'fotos qura/aceite corporal de naranja.png'},
+  {id:'aceite-panazen',          name:'Aceite Corporal Panazen',   sub:'Equilibrio · Bienestar',price:48000, cat:'aceites-corporales',size:'250ml', uso:'Post-baño',      i1:'fotos qura/aceite corporal panazen 2.png',       i2:'fotos qura/aceite corporal panazen.png'},
+];
+const RECS = {
+  hidratacion: ['crema-hidratante-arroz','elixir-de-rosas','crema-hidratante-pepino'],
+  luminosidad: ['serum-vitamina-c','exfoliante-mandarina','crema-hidratante-arroz'],
+  antiacne:    ['crema-antiacne','jabon-carbon','mascarilla-arcilla'],
+  ritual:      ['aceite-yoga','aceite-limpiador','mascarilla-arcilla'],
+};
+const $ = id => document.getElementById(id);
+const fmt = p => new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',minimumFractionDigits:0}).format(p);
+
+// ─── CART ─────────────────────────────────────────────────────────────────────
+let cart = {};
+function addToCart(id){ cart[id]=(cart[id]||0)+1; refreshCart(); openCart(); }
+function removeFromCart(id){ if(cart[id]>1)cart[id]--; else delete cart[id]; refreshCart(); }
+function clearCart(){ cart={}; refreshCart(); }
+
+function openCart(){
+  $('cart-pan').classList.add('open');
+  $('cart-ov').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCart(){
+  $('cart-pan').classList.remove('open');
+  $('cart-ov').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function refreshCart(){
+  const ids   = Object.keys(cart);
+  const total = ids.reduce((s,id)=>{ const p=PRODS.find(x=>x.id===id); return s+(p?p.price*cart[id]:0); },0);
+  const count = ids.reduce((s,id)=>s+cart[id],0);
+  const badge = $('cart-badge');
+
+  badge.textContent = count;
+  badge.classList.toggle('hidden', count===0);
+  badge.classList.toggle('flex', count>0);
+  $('cart-lbl').textContent = `${count} ${count===1?'producto':'productos'}`;
+
+  const empty = $('cart-empty-state');
+  const list  = $('cart-list');
+  const foot  = $('cart-foot');
+
+  if(!ids.length){
+    empty.classList.remove('hidden');
+    list.classList.add('hidden');    list.classList.remove('flex');
+    foot.classList.add('hidden');    foot.classList.remove('flex');
+  } else {
+    empty.classList.add('hidden');
+    list.classList.remove('hidden'); list.classList.add('flex');
+    foot.classList.remove('hidden'); foot.classList.add('flex');
+    $('cart-tot').textContent = fmt(total);
+
+    list.innerHTML = ids.map(id=>{
+      const p = PRODS.find(x=>x.id===id); if(!p) return '';
+      return `<li class="flex gap-3 items-start">
+        <div class="w-[72px] h-[88px] bg-beige/50 flex-shrink-0 overflow-hidden">
+          <img src="${p.i1}" alt="${p.name}" class="w-full h-full object-cover"/>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-[13px] font-medium text-soft-black leading-snug">${p.name}</p>
+          <p class="text-[11px] text-warm-gray mt-0.5">${p.size}</p>
+          <p class="font-serif text-base text-soft-black mt-1.5">${fmt(p.price*cart[id])}</p>
+          <div class="flex items-center gap-2.5 mt-2">
+            <button onclick="removeFromCart('${id}')" class="w-6 h-6 border border-beige text-warm-gray hover:border-soft-black text-[14px] flex items-center justify-center transition-colors">−</button>
+            <span class="text-[13px] text-soft-black w-4 text-center">${cart[id]}</span>
+            <button onclick="addToCart('${id}')" style="margin:0" class="w-6 h-6 border border-beige text-warm-gray hover:border-soft-black text-[14px] flex items-center justify-center transition-colors">+</button>
+          </div>
+        </div>
+      </li>`;
+    }).join('');
+
+    const lines = ids.map(id=>{ const p=PRODS.find(x=>x.id===id); return `- ${p.name} x${cart[id]} — ${fmt(p.price*cart[id])}`; }).join('\n');
+    const msg = encodeURIComponent(`✨ Hola Qura, quiero separar estos productos:\n\n${lines}\n\nTotal aproximado: ${fmt(total)}\n\nMi nombre es:`);
+    $('wa-btn').href = `https://wa.me/573214101952?text=${msg}`;
+  }
+}
+
+// ─── CATÁLOGO ─────────────────────────────────────────────────────────────────
+function renderCat(f='todos'){
+  const list  = f==='todos' ? PRODS : PRODS.filter(p=>p.cat===f);
+  const grid  = $('cat-grid');
+  grid.innerHTML = list.map(p=>`
+    <article class="pcard flex flex-col bg-cream group cursor-pointer"
+             onmouseenter="this.querySelector('img').src='${p.i2||p.i1}'"
+             onmouseleave="this.querySelector('img').src='${p.i1}'">
+      <div class="relative overflow-hidden bg-beige/30 aspect-[4/5]">
+        <img src="${p.i1}" alt="${p.name}" class="pimg w-full h-full object-cover"/>
+        ${p.tag?`<span class="absolute top-3 left-3 bg-soft-black text-cream text-[9px] font-medium tracking-[.2em] uppercase px-2.5 py-1">${p.tag}</span>`:''}
+        <div class="absolute bottom-3 left-3 right-3">
+          <button onclick="addToCart('${p.id}')"
+                  class="padd w-full py-3 text-[12px] font-medium bg-cream/92 text-soft-black hover:bg-soft-black hover:text-cream transition-all">
+            Agregar al ritual
+          </button>
+        </div>
+      </div>
+      <div class="pt-4 pb-5 flex flex-col gap-1.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="text-[13px] font-medium text-soft-black leading-snug">${p.name}</h3>
+            <p class="text-[11px] text-warm-gray mt-0.5">${p.sub}</p>
+          </div>
+          <p class="font-serif text-[15px] text-soft-black whitespace-nowrap mt-0.5">${fmt(p.price)}</p>
+        </div>
+        <div class="flex gap-1.5 mt-1 flex-wrap">
+          <span class="text-[9px] tracking-widest uppercase text-warm-gray/70 bg-beige/70 px-2 py-0.5">${p.size}</span>
+          <span class="text-[9px] tracking-widest uppercase text-warm-gray/70 bg-beige/70 px-2 py-0.5">${p.uso}</span>
+        </div>
+      </div>
+    </article>`).join('');
+  $('cat-count').textContent = `${list.length} producto${list.length!==1?'s':''}`;
+}
+
+function filterCat(f){
+  document.querySelectorAll('.fpill').forEach(b=>{
+    b.classList.toggle('on', b.dataset.f===f);
+  });
+  renderCat(f);
+}
+
+// ─── QUIZ ─────────────────────────────────────────────────────────────────────
+let qA={};
+function qa(step,val){
+  const keys=['tipo','objetivo','rutina'];
+  qA[keys[step]]=val;
+  if(step<2){ $(`qs${step}`).classList.add('hidden'); $(`qs${step+1}`).classList.remove('hidden'); }
+  else showQR();
+}
+function qb(step){ $(`qs${step}`).classList.add('hidden'); $(`qs${step-1}`).classList.remove('hidden'); }
+function resetQ(){ qA={}; $('qr').classList.add('hidden'); $('qs0').classList.remove('hidden'); }
+
+function showQR(){
+  $('qs2').classList.add('hidden');
+  $('qr').classList.remove('hidden');
+  const ids = RECS[qA.objetivo||'hidratacion'];
+  $('qr-items').innerHTML = ids.map((id,i)=>{
+    const p=PRODS.find(x=>x.id===id); if(!p) return '';
+    return `<div class="flex items-center gap-3 p-4 bg-beige/30 hover:bg-beige/50 transition-colors"
+                 style="animation:fadeUp .4s ease ${i*.12}s forwards;opacity:0">
+      <div class="w-16 h-20 bg-beige/50 flex-shrink-0 overflow-hidden">
+        <img src="${p.i1}" alt="${p.name}" class="w-full h-full object-cover"/>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="text-[13px] font-medium text-soft-black">${p.name}</p>
+        <p class="text-[11px] text-warm-gray mt-0.5">${p.sub}</p>
+        <p class="font-serif text-base text-soft-black mt-1">${fmt(p.price)}</p>
+      </div>
+      <button onclick="addToCart('${p.id}')"
+              class="btn-sage-fill px-4 py-2 text-[11px] font-medium flex-shrink-0">+ Agregar</button>
+    </div>`;
+  }).join('');
+}
+
+// ─── NAVBAR SCROLL ───────────────────────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  $('nav').classList.toggle('solid', window.scrollY>30);
+},{passive:true});
+
+// ─── MOBILE MENU ─────────────────────────────────────────────────────────────
+function toggleMenu(){ $('mobile-menu').classList.toggle('hidden'); }
+
+// ─── SCROLL REVEAL ───────────────────────────────────────────────────────────
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderCat();
+refreshCart();
+
+// ─── STARFIELD PARTICLES ─────────────────────────────────────────────────────
+(function(){
+  const cv = document.createElement('canvas');
+  cv.id = 'space-bg';
+  document.body.prepend(cv);
+  const ctx = cv.getContext('2d');
+  let W, H, pts = [], sY = 0, t = 0;
+  const COLS = [[155,128,102],[138,115,90],[96,138,104],[185,168,148],[168,145,122]];
+  const isMob = window.matchMedia('(hover:none)').matches;
+  function resize(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  function spawn(){
+    pts = Array.from({length: isMob ? 70 : 280}, () => ({
+      x: Math.random()*W, y: Math.random()*H,
+      r: Math.random()*(isMob ? 1.4 : 2)+0.3,
+      vy: -(Math.random()*0.065+0.01),
+      px: Math.random()*0.22+0.04,
+      op: Math.random()*(isMob ? 0.38 : 0.62)+(isMob ? 0.08 : 0.14),
+      ph: Math.random()*Math.PI*2,
+      fr: Math.random()*0.009+0.003,
+      c:  COLS[Math.floor(Math.random()*COLS.length)]
+    }));
+  }
+  window.addEventListener('scroll',()=>sY=window.scrollY,{passive:true});
+  window.addEventListener('resize',()=>{resize();spawn();});
+  (function draw(){
+    ctx.clearRect(0,0,W,H); t++;
+    pts.forEach(p=>{
+      p.y+=p.vy; if(p.y<-4)p.y=H+4;
+      const py=((p.y-sY*p.px)%(H+8)+H+8)%(H+8);
+      const op=p.op*(0.52+0.48*Math.sin(p.ph+t*p.fr));
+      const r=p.r*3.4;
+      const g=ctx.createRadialGradient(p.x,py,0,p.x,py,r);
+      g.addColorStop(0,`rgba(${p.c},${op})`);
+      g.addColorStop(1,`rgba(${p.c},0)`);
+      ctx.beginPath(); ctx.arc(p.x,py,r,0,Math.PI*2);
+      ctx.fillStyle=g; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+  resize(); spawn();
+})();
+
+// ─── CUSTOM CURSOR ORB ────────────────────────────────────────────────────────
+(function(){
+  if(window.matchMedia('(hover:none)').matches) return;
+  const orb=document.createElement('div');
+  orb.id='cursor-orb';
+  document.body.append(orb);
+  let mx=-300,my=-300,cx=-300,cy=-300;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  document.addEventListener('mouseover',e=>{
+    if(e.target.closest('a,button,.pcard,.fpill,.qopt'))orb.classList.add('big');
+  });
+  document.addEventListener('mouseout',e=>{
+    if(e.target.closest('a,button,.pcard,.fpill,.qopt'))orb.classList.remove('big');
+  });
+  (function move(){
+    cx+=(mx-cx)*0.11; cy+=(my-cy)*0.11;
+    orb.style.left=cx+'px'; orb.style.top=cy+'px';
+    requestAnimationFrame(move);
+  })();
+})();
+
+// ─── HERO 3-D TILT + SCROLL PARALLAX (combined RAF loop) ─────────────────────
+(function(){
+  const hero=document.querySelector('section.relative.min-h-screen');
+  const prods=document.querySelector('.hero-products');
+  if(!hero||!prods) return;
+  let tx=0,ty=0,cx=0,cy=0,drift=0;
+  if(!window.matchMedia('(hover:none)').matches){
+    hero.addEventListener('mousemove',e=>{
+      const r=hero.getBoundingClientRect();
+      tx=((e.clientX-r.left)/r.width -0.5)*14;
+      ty=((e.clientY-r.top) /r.height-0.5)*-9;
+    });
+    hero.addEventListener('mouseleave',()=>{tx=0;ty=0;});
+  }
+  if(!window.matchMedia('(hover:none)').matches){
+    window.addEventListener('scroll',()=>{
+      const y=window.scrollY;
+      drift=y<window.innerHeight?y*0.20:window.innerHeight*0.20;
+    },{passive:true});
+  }
+  (function frame(){
+    cx+=(tx-cx)*0.055; cy+=(ty-cy)*0.055;
+    prods.style.transform=`perspective(900px) rotateY(${cx}deg) rotateX(${cy}deg) translateY(${drift}px)`;
+    requestAnimationFrame(frame);
+  })();
+})();
+
+// ─── 3-D TILT ON ALL PRODUCT CARDS ───────────────────────────────────────────
+(function(){
+  if(window.matchMedia('(hover:none)').matches) return;
+  // Featured section cards
+  document.querySelectorAll('.featured-grid > div').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const x=((e.clientX-r.left)/r.width -0.5)*18;
+      const y=((e.clientY-r.top) /r.height-0.5)*-13;
+      card.style.transform=`perspective(700px) rotateY(${x}deg) rotateX(${y}deg) translateY(-7px)`;
+      card.style.boxShadow=`${-x*.5}px ${y*.5+22}px 44px rgba(37,35,32,.13)`;
+    });
+    card.addEventListener('mouseleave',()=>{card.style.transform='';card.style.boxShadow='';});
+  });
+  // Catalog grid — event delegation survives re-renders
+  const grid=document.getElementById('cat-grid');
+  if(!grid) return;
+  let active=null;
+  grid.addEventListener('mousemove',e=>{
+    const card=e.target.closest('.pcard');
+    if(!card) return;
+    if(card!==active){if(active){active.style.transform='';active.style.boxShadow='';}active=card;}
+    const r=card.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width -0.5)*14;
+    const y=((e.clientY-r.top) /r.height-0.5)*-10;
+    card.style.transform=`perspective(650px) rotateY(${x}deg) rotateX(${y}deg) translateY(-5px) scale(1.018)`;
+    card.style.boxShadow=`${-x*.4}px ${y*.4+15}px 30px rgba(37,35,32,.10)`;
+  });
+  grid.addEventListener('mouseleave',()=>{if(active){active.style.transform='';active.style.boxShadow='';active=null;}});
+})();
+
+// ─── WARP BEAM ON SECTION REVEAL ─────────────────────────────────────────────
+(function(){
+  const obs2=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const sec=e.target.closest('section')||e.target.parentElement;
+        if(sec&&!sec.dataset.warped){
+          sec.dataset.warped='1';
+          if(!sec.style.position||sec.style.position==='static')sec.style.position='relative';
+          sec.classList.add('warp-enter');
+          setTimeout(()=>sec.classList.remove('warp-enter'),1100);
+        }
+        obs2.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs2.observe(el));
+})();
+</script>
+</body>
+</html>
